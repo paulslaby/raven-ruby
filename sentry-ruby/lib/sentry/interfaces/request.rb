@@ -74,7 +74,7 @@ module Sentry
       elsif request.body # JSON requests, etc
         data = request.body.read(MAX_BODY_LIMIT)
         data = Utils::EncodingHelper.encode_to_utf_8(data.to_s)
-        request.body.rewind
+        request.body.rewind if request.body.respond_to?(:rewind)
         data
       end
     rescue IOError => e
